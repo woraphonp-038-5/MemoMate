@@ -1,0 +1,147 @@
+/* =================================================================
+   style.css – shared base styles (used by templates/base.html)
+   Design tokens, reset, typography, buttons, utilities
+   ================================================================= */
+
+/* ---------- 1. Design tokens ---------- */
+:root {
+  /* Brand palette */
+  --primary: #8064B8;
+  --primary-700: #64479E;     /* hover / text on light backgrounds */
+  --secondary: #B99BE8;
+  --accent: #F2B6D0;
+  --bg: #FAF8FD;
+  --white: #FFFFFF;
+  --text: #28243A;
+  --muted: #827D91;
+  --muted-strong: #625D72;    /* small text that must meet 4.5:1 contrast */
+
+  /* Derived tints */
+  --lilac-50: #F3EEFB;
+  --lilac-100: #E9E0F7;
+  --pink-50: #FDF1F6;
+  --pink-100: #FBE2EE;
+  --line: #ECE6F4;
+  --ink: #1D1A2B;
+
+  /* Gradients */
+  --grad-brand: linear-gradient(135deg, #8064B8 0%, #A783DB 55%, #E7A6C6 100%);
+  --grad-soft: linear-gradient(160deg, #F4EEFC 0%, #FAF8FD 45%, #FDF0F6 100%);
+
+  /* Type */
+  --font-display: "Prompt", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", "Prompt", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Radii: larger containers get larger radii */
+  --r-xl: 32px;
+  --r-lg: 22px;
+  --r-md: 14px;
+  --r-sm: 10px;
+  --r-pill: 999px;
+
+  /* Shadows (tinted purple, not grey) */
+  --shadow-sm: 0 1px 2px rgba(60, 36, 110, .06), 0 2px 8px -2px rgba(60, 36, 110, .06);
+  --shadow-md: 0 2px 4px rgba(60, 36, 110, .05), 0 14px 34px -14px rgba(84, 56, 150, .22);
+  --shadow-lg: 0 30px 70px -24px rgba(84, 56, 150, .38);
+
+  /* Layout */
+  --container: 1200px;
+  --gutter: clamp(20px, 4vw, 40px);
+  --nav-h: 72px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* ---------- 2. Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 12px); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img, svg { display: block; max-width: 100%; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+/* ---------- 3. Typography ---------- */
+h1, h2, h3, h4 { font-family: var(--font-display); color: var(--ink); line-height: 1.2; font-weight: 600; }
+.h2 { font-size: clamp(1.85rem, 3.1vw, 2.7rem); letter-spacing: -0.02em; line-height: 1.12; }
+.h3 { font-size: 1.25rem; letter-spacing: -0.01em; }
+.kicker {
+  font-family: var(--font-display);
+  font-size: .95rem;
+  font-weight: 500;
+  color: var(--primary-700);
+  margin-bottom: .6rem;
+}
+
+/* ---------- 4. Layout helpers ---------- */
+.container { width: 100%; max-width: calc(var(--container) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
+
+/* ---------- 5. Icons (Lucide sprite) ---------- */
+.ic {
+  width: 1.25em; height: 1.25em; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.9;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* ---------- 6. Buttons ---------- */
+.btn {
+  --btn-h: 48px;
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  height: var(--btn-h); padding: 0 1.4rem;
+  border-radius: var(--r-pill);
+  font-family: var(--font-display); font-weight: 500; font-size: 1rem; white-space: nowrap;
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease), background-color .25s, color .25s;
+}
+.btn:active { transform: translateY(1px) scale(.98); }
+.btn--sm { --btn-h: 40px; padding: 0 1.05rem; font-size: .92rem; }
+.btn--lg { --btn-h: 54px; padding: 0 1.75rem; font-size: 1.05rem; }
+.btn--primary { color: #fff; background: var(--primary); box-shadow: 0 8px 20px -8px rgba(128, 100, 184, .7); }
+.btn--primary:hover { background: var(--primary-700); transform: translateY(-2px); box-shadow: 0 14px 28px -10px rgba(128, 100, 184, .75); }
+.btn--ghost { color: var(--primary-700); background: rgba(255, 255, 255, .7); box-shadow: inset 0 0 0 1.5px var(--lilac-100); }
+.btn--ghost:hover { background: #fff; box-shadow: inset 0 0 0 1.5px var(--secondary); transform: translateY(-2px); }
+.btn--soft { color: var(--primary-700); background: var(--lilac-50); }
+.btn--soft:hover { background: var(--lilac-100); }
+.btn .ic { width: 1.1em; height: 1.1em; }
+
+.icon-btn {
+  display: inline-grid; place-items: center;
+  width: 40px; height: 40px; border-radius: 50%;
+  color: var(--primary-700); background: var(--lilac-50);
+  transition: background-color .2s, transform .2s var(--ease);
+}
+.icon-btn:hover { background: var(--lilac-100); }
+.icon-btn:active { transform: scale(.94); }
+
+/* ---------- 7. Badges ---------- */
+.badge {
+  display: inline-flex; align-items: center; gap: .35rem;
+  padding: .2rem .65rem; border-radius: var(--r-pill);
+  font-size: .78rem; font-weight: 500; line-height: 1.5; white-space: nowrap;
+  color: var(--muted-strong); background: #F1EFF5;
+}
+.badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .75; }
+.badge--in-use, .badge--completed { color: #2F7A55; background: #E6F5EC; }
+.badge--in-development, .badge--in-progress { color: var(--primary-700); background: var(--lilac-50); }
+.badge--planned, .badge--upcoming, .badge--proposed { color: #9A4A72; background: var(--pink-50); }
+.badge--under-evaluation { color: #8A5A12; background: #FBF1DE; }
+
+/* ---------- 8. Accessibility ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip-link { position: absolute; left: 1rem; top: -60px; z-index: 1000; padding: .6rem 1rem; border-radius: var(--r-sm); background: var(--ink); color: #fff; transition: top .2s; }
+.skip-link:focus { top: 1rem; }
+:focus-visible { outline: 3px solid var(--secondary); outline-offset: 3px; border-radius: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
