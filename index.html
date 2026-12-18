@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MemoMate: แพลตฟอร์มปัญญาประดิษฐ์เชิงสนทนาเพื่อให้ความรู้ ส่งเสริมการคุมกำเนิด และลดการแพร่เชื้อโรคติดต่อทางเพศสัมพันธ์สำหรับวัยรุ่น</title>
+  <meta name="description" content="A Conversational AI Agent for Birth Control Education and Promotion to Reduce the Transmission of Sexually Transmitted Diseases (STDs) among Teenagers">
+  <link rel="icon" type="image/svg+xml" href="images/memomate/logo.svg">
+  <script>document.documentElement.classList.add("js");</script>
+
+  <!-- Google Fonts: Prompt (หัวข้อ + ภาษาไทย) และ Inter (เนื้อความภาษาอังกฤษ) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared base styles (tokens, reset, buttons) -->
+  <link rel="stylesheet" href="css/style.css">
+  
+<link rel="stylesheet" href="css/memomate.css">
+
+</head>
+<body class="mm">
+<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="i-message-circle-heart" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /> <path d="M7.828 13.07A3 3 0 0 1 12 8.764a3 3 0 0 1 5.004 2.224 3 3 0 0 1-.832 2.083l-3.447 3.62a1 1 0 0 1-1.45-.001z" /></symbol>
+<symbol id="i-shield-plus" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="M9 12h6" /> <path d="M12 9v6" /></symbol>
+<symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></symbol>
+<symbol id="i-calendar-heart" viewBox="0 0 24 24"><path d="M12.127 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5.125" /> <path d="M14.62 17.8A2.25 2.25 0 1 1 18 14.836a2.25 2.25 0 1 1 3.38 2.966l-2.626 2.856a.998.998 0 0 1-1.507 0z" /> <path d="M16 2v3" /> <path d="M3 9h18" /> <path d="M8 2v3" /></symbol>
+<symbol id="i-egg" viewBox="0 0 24 24"><path d="M12 2C8 2 4 8 4 14a8 8 0 0 0 16 0c0-6-4-12-8-12" /></symbol>
+<symbol id="i-flower-2" viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1" /> <circle cx="12" cy="8" r="2" /> <path d="M12 10v12" /> <path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5" /> <path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5" /></symbol>
+<symbol id="i-user-round-cog" viewBox="0 0 24 24"><path d="m14.305 19.53.923-.382" /> <path d="m15.228 16.852-.923-.383" /> <path d="m16.852 15.228-.383-.923" /> <path d="m16.852 20.772-.383.924" /> <path d="m19.148 15.228.383-.923" /> <path d="m19.53 21.696-.382-.924" /> <path d="M2 21a8 8 0 0 1 10.434-7.62" /> <path d="m20.772 16.852.924-.383" /> <path d="m20.772 19.148.924.383" /> <circle cx="10" cy="8" r="5" /> <circle cx="18" cy="18" r="3" /></symbol>
+<symbol id="i-book-open-text" viewBox="0 0 24 24"><path d="M12 5v16" /> <path d="M16 13h2" /> <path d="M16 9h2" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /> <path d="M6 13h2" /> <path d="M6 9h2" /></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8" /> <rect width="16" height="12" x="4" y="8" rx="2" /> <path d="M2 14h2" /> <path d="M20 14h2" /> <path d="M15 13v2" /> <path d="M9 13v2" /></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></symbol>
+<symbol id="i-message-square" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /></symbol>
+<symbol id="i-text-search" viewBox="0 0 24 24"><path d="M21 5H3" /> <path d="M10 12H3" /> <path d="M10 19H3" /> <circle cx="17" cy="15" r="3" /> <path d="m21 19-1.9-1.9" /></symbol>
+<symbol id="i-scan-search" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> <circle cx="12" cy="12" r="3" /> <path d="m16 16-1.9-1.9" /></symbol>
+<symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3" /> <path d="M3 5v14a9 3 0 0 0 18 0V5" /> <path d="M3 12a9 3 0 0 0 18 0" /></symbol>
+<symbol id="i-library" viewBox="0 0 24 24"><path d="m16 6 4 14" /> <path d="M12 6v14" /> <path d="M8 8v12" /> <path d="M4 4v16" /></symbol>
+<symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></symbol>
+<symbol id="i-message-square-text" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /> <path d="M7 11h10" /> <path d="M7 15h6" /> <path d="M7 7h8" /></symbol>
+<symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol>
+<symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol>
+<symbol id="i-scan-text" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> <path d="M7 8h8" /> <path d="M7 12h10" /> <path d="M7 16h6" /></symbol>
+<symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3" /> <path d="M8.12 8.12 12 12" /> <path d="M20 4 8.12 15.88" /> <circle cx="6" cy="18" r="3" /> <path d="M14.8 14.8 20 20" /></symbol>
+<symbol id="i-binary" viewBox="0 0 24 24"><rect x="14" y="14" width="4" height="6" rx="2" /> <rect x="6" y="4" width="4" height="6" rx="2" /> <path d="M6 20h4" /> <path d="M14 10h4" /> <path d="M6 14h2v6" /> <path d="M14 4h2v6" /></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol>
+<symbol id="i-cpu" viewBox="0 0 24 24"><path d="M12 20v2" /> <path d="M12 2v2" /> <path d="M17 20v2" /> <path d="M17 2v2" /> <path d="M2 12h2" /> <path d="M2 17h2" /> <path d="M2 7h2" /> <path d="M20 12h2" /> <path d="M20 17h2" /> <path d="M20 7h2" /> <path d="M7 20v2" /> <path d="M7 2v2" /> <rect x="4" y="4" width="16" height="16" rx="2" /> <rect x="8" y="8" width="8" height="8" rx="1" /></symbol>
+<symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" /> <rect width="20" height="8" x="2" y="14" rx="2" ry="2" /> <line x1="6" x2="6.01" y1="6" y2="6" /> <line x1="6" x2="6.01" y1="18" y2="18" /></symbol>
+<symbol id="i-layout-template" viewBox="0 0 24 24"><rect width="18" height="7" x="3" y="3" rx="1" /> <rect width="9" height="7" x="3" y="14" rx="1" /> <rect width="5" height="7" x="16" y="14" rx="1" /></symbol>
+<symbol id="i-plug-zap" viewBox="0 0 24 24"><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z" /> <path d="m2 22 3-3" /> <path d="M7.5 13.5 10 11" /> <path d="M10.5 16.5 13 14" /> <path d="m18 3-4 4h6l-4 4" /></symbol>
+<symbol id="i-hard-drive" viewBox="0 0 24 24"><path d="M10 16h.01" /> <path d="M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" /> <path d="M21.946 12.013H2.054" /> <path d="M6 16h.01" /></symbol>
+<symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></symbol>
+<symbol id="i-stethoscope" viewBox="0 0 24 24"><path d="M11 2v2" /> <path d="M5 2v2" /> <path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1" /> <path d="M8 15a6 6 0 0 0 12 0v-3" /> <circle cx="20" cy="10" r="2" /></symbol>
+<symbol id="i-calendar-range" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M16 2v3" /> <path d="M3 9h18" /> <path d="M8 2v3" /> <path d="M17 13h-6" /> <path d="M13 17H7" /> <path d="M7 13h.01" /> <path d="M17 17h.01" /></symbol>
+<symbol id="i-repeat-2" viewBox="0 0 24 24"><path d="m2 9 3-3 3 3" /> <path d="M13 18H7a2 2 0 0 1-2-2V6" /> <path d="m22 15-3 3-3-3" /> <path d="M11 6h6a2 2 0 0 1 2 2v10" /></symbol>
+<symbol id="i-smile" viewBox="0 0 24 24"><path d="M15 10V9" /> <path d="M16.472 15a6 6 0 0 1-8.943 0" /> <path d="M9 10V9" /> <circle cx="12" cy="12" r="10" /></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+<symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /></symbol>
+<symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol>
+<symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></symbol>
+<symbol id="i-zoom-in" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /> <line x1="21" x2="16.65" y1="21" y2="16.65" /> <line x1="11" x2="11" y1="8" y2="14" /> <line x1="8" x2="14" y1="11" y2="11" /></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <circle cx="9" cy="9" r="2" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></symbol>
+<symbol id="i-quote" viewBox="0 0 24 24"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" /> <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" /></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /></symbol>
+<symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7" /></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol>
+<symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /> <path d="M12 18h.01" /></symbol>
+<symbol id="i-workflow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2" /> <path d="M7 11v4a2 2 0 0 0 2 2h4" /> <rect width="8" height="8" x="13" y="13" rx="2" /></symbol>
+<symbol id="i-brain-circuit" viewBox="0 0 24 24"><path d="M12 13h4" /> <path d="M12 18h6a2 2 0 0 1 2 2v1" /> <path d="M12 8h8" /> <path d="M12 9a4.17 4.17 0 0 1-3 4" /> <path d="M16 8V5a2 2 0 0 1 2-2" /> <path d="M6 18a4 4 0 0 1-2-7.465" /> <path d="M6.004 5.125a4 4 0 0 0-2.526 5.77" /> <path d="M6.294 6.294A3 3 0 1 1 12 5v13a4 4 0 1 1-7.967-.518" /> <circle cx="16" cy="13" r=".5" fill="currentColor" /> <circle cx="18" cy="3" r=".5" fill="currentColor" /> <circle cx="20" cy="21" r=".5" fill="currentColor" /> <circle cx="20" cy="8" r=".5" fill="currentColor" /></symbol>
+<symbol id="i-code-xml" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4" /> <path d="m6 8-4 4 4 4" /> <path d="m14.5 4-5 16" /></symbol>
+<symbol id="i-flask-conical" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /> <path d="M6.453 15h11.094" /> <path d="M8.5 2h7" /></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol>
+<symbol id="i-heart-handshake" viewBox="0 0 24 24"><path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762" /></symbol>
+<symbol id="i-clock-3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6h4" /></symbol>
+<symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /> <path d="M9 18h6" /> <path d="M10 22h4" /></symbol>
+<symbol id="i-microscope" viewBox="0 0 24 24"><path d="M6 18h8" /> <path d="M3 22h18" /> <path d="M14 22a7 7 0 1 0 0-14h-1" /> <path d="M9 14h2" /> <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" /> <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" /></symbol>
+<symbol id="i-network" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1" /> <rect x="2" y="16" width="6" height="6" rx="1" /> <rect x="9" y="2" width="6" height="6" rx="1" /> <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" /> <path d="M12 12V8" /></symbol>
+<symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /></symbol>
+<symbol id="i-chart-line" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="m19 9-5 5-4-4-3 3" /></symbol>
+<symbol id="i-user-check" viewBox="0 0 24 24"><path d="m16 11 2 2 4-4" /> <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /> <path d="M20.7 3.3 9.34 14.66" /></symbol>
+<symbol id="i-presentation" viewBox="0 0 24 24"><path d="M2 3h20" /> <path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" /> <path d="m7 21 5-5 5 5" /></symbol>
+<symbol id="i-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /> <circle cx="12" cy="8" r="6" /></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /> <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /> <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /> <path d="M4 22h16" /> <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /> <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></symbol>
+<symbol id="i-circle-play" viewBox="0 0 24 24"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /></symbol>
+<symbol id="i-external-link" viewBox="0 0 24 24"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol>
+<symbol id="i-maximize-2" viewBox="0 0 24 24"><path d="M15 3h6v6" /> <path d="m21 3-7 7" /> <path d="m3 21 7-7" /> <path d="M9 21H3v-6" /></symbol>
+<symbol id="i-languages" viewBox="0 0 24 24"><path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /></symbol>
+<symbol id="i-building-2" viewBox="0 0 24 24"><path d="M10 12h4" /> <path d="M10 8h4" /> <path d="M14 21v-3a2 2 0 0 0-4 0v3" /> <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /> <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol>
+<symbol id="i-file-image" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <circle cx="10" cy="12" r="2" /> <path d="m20 17-1.296-1.296a2.41 2.41 0 0 0-3.408 0L9 22" /></symbol>
+<symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" /> <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" /></symbol>
+</svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  
+<header class="nav" data-nav>
+  <div class="nav__inner container">
+    <a class="brand" href="#top" aria-label="MemoMate, กลับขึ้นด้านบน">
+      <img src="images/memomate/logo.svg" alt="" width="32" height="32">
+      <span class="brand__name">MemoMate</span>
+    </a>
+    <nav class="nav__menu" id="nav-menu" aria-label="หัวข้อในหน้า">
+      <ul>
+        <li><a href="#abstract" data-nav-link>About</a></li><li><a href="#features" data-nav-link>Features</a></li><li><a href="#workflow" data-nav-link>Workflow</a></li><li><a href="#resources" data-nav-link>Content</a></li><li><a href="#poster" data-nav-link>Poster</a></li><li><a href="#team" data-nav-link>Members</a></li>
+      </ul>
+    </nav>
+    <button class="nav__toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle>
+      <span class="sr-only">เปิดเมนู</span>
+      <svg class="ic nav__toggle-open" aria-hidden="true" focusable="false"><use href="#i-menu"></use></svg>
+      <svg class="ic nav__toggle-close" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg>
+    </button>
+  </div>
+</header>
+
+
+  <main id="main">
+    
+
+
+<section class="title-block" id="top" aria-labelledby="page-title">
+  <div class="title-block__bg" aria-hidden="true"></div>
+  <div class="container title-block__inner">
+    <p class="project-pill">
+      <img src="images/memomate/logo.svg" alt="" width="22" height="22">
+      Project MemoMate
+    </p>
+    <h1 class="page-title" id="page-title" lang="en">A Conversational AI Agent for Birth Control Education and Promotion to Reduce the Transmission of Sexually Transmitted Diseases (STDs) among Teenagers</h1>
+    <p class="page-subtitle page-subtitle--th" lang="th">แพลตฟอร์มปัญญาประดิษฐ์เชิงสนทนาเพื่อให้ความรู้ ส่งเสริมการคุมกำเนิด และลดการแพร่เชื้อโรคติดต่อทางเพศสัมพันธ์สำหรับวัยรุ่น</p>
+
+  </div>
+
+</section>
+
+
+
+
+<section class="section" id="abstract" aria-labelledby="abstract-title">
+  <div class="container how-grid">
+    <div class="how-col reveal">
+      <h2 class="h2" id="abstract-title">MemoMate ทำงานอย่างไร</h2>
+      <p class="split__note">ภาพรวมการทำงานของโครงงานทั้งหมด ตั้งแต่ผู้ใช้ส่งข้อความจนได้รับคำตอบ</p>
+      <div class="how how--th" lang="th">
+        <p class="how__intro">MemoMate เป็นแชตบอตบน LINE Official Account ที่ให้ความรู้ด้านการคุมกำเนิด โรคติดต่อทางเพศสัมพันธ์ และอนามัยการเจริญพันธุ์สำหรับวัยรุ่น พร้อมบันทึกรอบประจำเดือนและแจ้งเตือนการคุมกำเนิด ทุกข้อความที่ผู้ใช้ส่งมาจะผ่าน 6 ขั้นตอนนี้</p>
+        <ol class="how__steps">
+          
+          
+          <li class="how__step" data-step>
+            <span class="how__num" aria-hidden="true">1</span>
+            <div class="how__body">
+              <h3>
+                <button class="how__toggle" type="button" aria-expanded="false" aria-controls="how-step-1" data-step-toggle>
+                  <svg class="ic " aria-hidden="true" focusable="false"><use href="#i-message-square"></use></svg> <span>ผู้ใช้ส่งข้อความใน LINE</span>
+                  <svg class="ic how__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"></use></svg>
+                </button>
+              </h3>
+              <div class="how__panel" id="how-step-1" data-step-panel>
+                <div><p>เพิ่มเพื่อนแล้วพิมพ์ถามเป็นภาษาไทยหรือแจ้งข้อมูลได้ทันที ไม่ต้องติดตั้งแอปเพิ่ม LINE Messaging API ส่งข้อความผ่าน Webhook เข้าสู่ระบบหลังบ้านที่จัดการลำดับงานด้วย n8n</p></div>
+              </div>
+            </div>
+          </li>
+          
+          <li class="how__step" data-step>
+            <span class="how__num" aria-hidden="true">2</span>
+            <div class="how__body">
+              <h3>
+                <button class="how__toggle" type="button" aria-expanded="false" aria-controls="how-step-2" data-step-toggle>
+                  <svg class="ic " aria-hidden="true" focusable="false"><use href="#i-shield-plus"></use></svg> <span>คัดกรองความเสี่ยง</span>
+                  <svg class="ic how__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"></use></svg>
+                </button>
+              </h3>
+              <div class="how__panel" id="how-step-2" data-step-panel>
+                <div><p>ทุกข้อความถูกตรวจหาสัญญาณอันตราย เช่น เลือดออกมากผิดปกติ ปวดท้องน้อยรุนแรง หรือความคิดทำร้ายตนเอง หากพบ ระบบจะหยุดการสนทนาปกติ แนะนำให้พบแพทย์ทันที พร้อมสายด่วน</p></div>
+              </div>
+            </div>
+          </li>
+          
+          <li class="how__step" data-step>
+            <span class="how__num" aria-hidden="true">3</span>
+            <div class="how__body">
+              <h3>
+                <button class="how__toggle" type="button" aria-expanded="false" aria-controls="how-step-3" data-step-toggle>
+                  <svg class="ic " aria-hidden="true" focusable="false"><use href="#i-bot"></use></svg> <span>Retrieval Agent วิเคราะห์ความต้องการ</span>
+                  <svg class="ic how__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"></use></svg>
+                </button>
+              </h3>
+              <div class="how__panel" id="how-step-3" data-step-panel>
+                <div><p>ตัวกลางเพียงตัวเดียวดึงประวัติจากหน่วยความจำ (3 ข้อความล่าสุด และข้อมูลผู้ใช้ เช่น วิธีคุมกำเนิดที่ใช้ และประวัติรอบเดือน) แล้วตัดสินใจว่าจะส่งงานให้เอเจนต์ใด</p></div>
+              </div>
+            </div>
+          </li>
+          
+          <li class="how__step" data-step>
+            <span class="how__num" aria-hidden="true">4</span>
+            <div class="how__body">
+              <h3>
+                <button class="how__toggle" type="button" aria-expanded="false" aria-controls="how-step-4" data-step-toggle>
+                  <svg class="ic " aria-hidden="true" focusable="false"><use href="#i-layers"></use></svg> <span>เอเจนต์เฉพาะทางทำงาน</span>
+                  <svg class="ic how__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"></use></svg>
+                </button>
+              </h3>
+              <div class="how__panel" id="how-step-4" data-step-panel>
+                <div><p>คำถามความรู้: Knowledge Agent แปลงคำถามเป็นเวกเตอร์ด้วย BGE-M3 แล้วค้นเนื้อหาที่ใกล้เคียงที่สุดจากฐานความรู้ 14 แหล่งใน Supabase (pgvector) แจ้งวันมีประจำเดือน: Menstruation Agent บันทึกและทำนายรอบถัดไป ตั้งเวลาเตือนกินยา: Pills Reminder Agent บันทึกตารางและให้ n8n ส่งแจ้งเตือน</p></div>
+              </div>
+            </div>
+          </li>
+          
+          <li class="how__step" data-step>
+            <span class="how__num" aria-hidden="true">5</span>
+            <div class="how__body">
+              <h3>
+                <button class="how__toggle" type="button" aria-expanded="false" aria-controls="how-step-5" data-step-toggle>
+                  <svg class="ic " aria-hidden="true" focusable="false"><use href="#i-sparkles"></use></svg> <span>เรียบเรียงคำตอบพร้อมแหล่งอ้างอิง</span>
+                  <svg class="ic how__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"></use></svg>
+                </button>
+              </h3>
+              <div class="how__panel" id="how-step-5" data-step-panel>
+                <div><p>Qwen3.6-27B ซึ่งทำงานบนเครื่องของผู้วิจัยผ่าน Ollama เรียบเรียงผลลัพธ์เป็นภาษาไทยที่เข้าใจง่ายพร้อมชื่อเอกสารอ้างอิง บทสนทนาจึงไม่ถูกส่งออกไปภายนอก หากไม่พบข้อมูลในฐานความรู้ ระบบจะไม่เดาคำตอบ แต่แนะนำให้ปรึกษาบุคลากรทางการแพทย์</p></div>
+              </div>
+            </div>
+          </li>
+          
+          <li class="how__step" data-step>
+            <span class="how__num" aria-hidden="true">6</span>
+            <div class="how__body">
+              <h3>
+                <button class="how__toggle" type="button" aria-expanded="false" aria-controls="how-step-6" data-step-toggle>
+                  <svg class="ic " aria-hidden="true" focusable="false"><use href="#i-calendar-heart"></use></svg> <span>ตอบกลับและติดตามผล</span>
+                  <svg class="ic how__chev" aria-hidden="true" focusable="false"><use href="#i-chevron-right"></use></svg>
+                </button>
+              </h3>
+              <div class="how__panel" id="how-step-6" data-step-panel>
+                <div><p>คำตอบถูกส่งกลับไปใน LINE และบันทึกบทสนทนาไว้เป็นบริบทในครั้งถัดไป ผู้ใช้ดูประวัติรอบประจำเดือนและการแจ้งเตือนได้ในหน้าปฏิทินจากเมนูบน LINE</p></div>
+              </div>
+            </div>
+          </li>
+          
+        </ol>
+      </div>
+    </div>
+
+    <!-- ตัวอย่างบทสนทนาใน LINE (อยู่ข้างคำอธิบายการทำงาน) -->
+    <aside class="how-demo reveal" aria-label="ตัวอย่างบทสนทนา">
+      <figure class="demo">
+        <div class="demo__stage">
+    <div class="phone" aria-label="ตัวอย่างบทสนทนากับ MemoMate ใน LINE">
+      <div class="phone__notch" aria-hidden="true"></div>
+      <div class="phone__screen">
+        <div class="chat__head">
+          <span class="chat__back" aria-hidden="true"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-chevron-left"></use></svg></span>
+          <img class="chat__avatar" src="images/memomate/logo.svg" alt="" width="30" height="30">
+          <div><strong>MemoMate</strong><small>ที่ปรึกษาการคุมกำเนิด</small></div>
+        </div>
+        <div class="chat__body" data-chat aria-live="polite">
+          <noscript>
+            <div class="msg msg--user"><p>ลืมกินยาคุม 1 วัน ต้องทำอย่างไร</p></div>
+            <div class="msg msg--bot"><p>ให้กินเม็ดที่ลืมทันทีที่นึกได้ แล้วกินเม็ดถัดไปตามเวลาเดิมค่ะ</p></div>
+          </noscript>
+        </div>
+        <div class="chat__input" aria-hidden="true"><span>Aa</span><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-send"></use></svg></div>
+      </div>
+    </div>
+        </div>
+      </figure>
+    </aside>
+  </div>
+</section>
+
+
+
+<section class="section section--tint" id="features" aria-labelledby="features-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <h2 class="h2" id="features-title" lang="en">Features</h2>
+      <p>ใช้งานผ่าน LINE Official Account ได้ทันทีโดยไม่ต้องติดตั้งแอปเพิ่ม</p>
+    </header>
+    <ul class="caps">
+      
+      <li class="cap reveal cap--wide">
+        <div class="cap__top">
+          <span class="cap__icon"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-message-circle-heart"></use></svg></span>
+          <span class="cap__tag">RAG</span>
+        </div>
+        <h3>ตอบคำถามความรู้</h3>
+        <p>ค้นหาเนื้อหาที่ใกล้เคียงที่สุด k อันดับจากฐานความรู้ แล้วให้ LLM ตอบเป็นภาษาไทยพร้อมระบุชื่อเอกสารอ้างอิง หากไม่พบข้อมูลจะไม่เดาคำตอบ แต่แนะนำให้ปรึกษาบุคลากรทางการแพทย์</p>
+        
+      </li>
+      
+      <li class="cap reveal">
+        <div class="cap__top">
+          <span class="cap__icon"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-calendar-heart"></use></svg></span>
+          <span class="cap__tag">Menstruation Agent</span>
+        </div>
+        <h3>บันทึกและทำนายรอบประจำเดือน</h3>
+        <p>บันทึกวันเริ่มและวันสุดท้ายของประจำเดือนผ่านแชตหรือเมนู LINE แล้วทำนายรอบถัดไปพร้อมช่วงที่เป็นไปได้และระดับความเชื่อมั่น ดูย้อนหลังได้ในหน้าปฏิทิน</p>
+        
+      </li>
+      
+      <li class="cap reveal">
+        <div class="cap__top">
+          <span class="cap__icon"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-clock-3"></use></svg></span>
+          <span class="cap__tag">Pills Reminder Agent</span>
+        </div>
+        <h3>แจ้งเตือนการคุมกำเนิด</h3>
+        <p>เตือนกินยาเม็ดคุมกำเนิดรายวัน วันเปลี่ยนแผ่นแปะหรือนัดฉีดยา และช่วงเจริญพันธุ์ มีปุ่มยืนยันการกินยา เตือนซ้ำถ้าไม่ยืนยันใน 15 นาที และแจ้งเมื่อยาใกล้หมดแผง</p>
+        
+      </li>
+      
+      <li class="cap reveal">
+        <div class="cap__top">
+          <span class="cap__icon"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-brain-circuit"></use></svg></span>
+          <span class="cap__tag">Memory</span>
+        </div>
+        <h3>จดจำบริบทการสนทนา</h3>
+        <p>หน่วยความจำระยะสั้นดึง 3 ข้อความล่าสุด และหน่วยความจำระยะยาวดึงข้อมูลผู้ใช้ เช่น อายุ วิธีคุมกำเนิดที่ใช้ และประวัติรอบเดือน จึงไม่ต้องถามข้อมูลเดิมซ้ำ</p>
+        
+      </li>
+      
+      <li class="cap reveal">
+        <div class="cap__top">
+          <span class="cap__icon"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-shield-plus"></use></svg></span>
+          <span class="cap__tag">Safety</span>
+        </div>
+        <h3>ตรวจจับภาวะฉุกเฉินและส่งต่อ</h3>
+        <p>ทุกข้อความถูกตรวจหาสัญญาณอันตราย เช่น เลือดออกมากผิดปกติ ปวดท้องน้อยรุนแรง หรือความคิดทำร้ายตนเอง หากพบจะแนะนำให้พบแพทย์ทันที พร้อมสายด่วน 1669, 1663, 1300 และ 1323</p>
+        
+        <ul class="hotlines" aria-label="สายด่วน">
+          <li><b>1669</b>การแพทย์ฉุกเฉิน</li><li><b>1663</b>ปรึกษาเรื่องเอดส์และท้องไม่พร้อม</li><li><b>1300</b>ศูนย์ช่วยเหลือสังคม</li><li><b>1323</b>สุขภาพจิต</li>
+        </ul>
+        
+      </li>
+      
+    </ul>
+  </div>
+</section>
+
+
+
+<section class="section" id="workflow" aria-labelledby="workflow-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <h2 class="h2" id="workflow-title" lang="en">Workflow</h2>
+      <p>เลือกแผนภาพเพื่อดูรายละเอียด และแตะที่ภาพเพื่อขยาย</p>
+    </header>
+
+    <div class="figs reveal">
+      <div class="figs__tabs" role="tablist" aria-label="แผนภาพ">
+        
+        <button type="button" role="tab" class="figs__tab is-active"
+                id="fig-tab-agents" aria-controls="fig-agents" aria-selected="true"
+                 data-fig-tab>
+          <span>1</span>System
+        </button>
+        
+        <button type="button" role="tab" class="figs__tab"
+                id="fig-tab-rag" aria-controls="fig-rag" aria-selected="false"
+                tabindex="-1" data-fig-tab>
+          <span>2</span>RAG
+        </button>
+        
+        <button type="button" role="tab" class="figs__tab"
+                id="fig-tab-kb" aria-controls="fig-kb" aria-selected="false"
+                tabindex="-1" data-fig-tab>
+          <span>3</span>Knowledge Base
+        </button>
+        
+      </div>
+      
+      <figure class="fig" id="fig-agents" role="tabpanel" aria-labelledby="fig-tab-agents" >
+        
+        <button class="fig__zoom" type="button" data-zoom data-zoom-caption="System" aria-label="ขยาย System">
+          <span class="fig__scroll">
+<svg class="dg" viewBox="0 0 1200 620" role="img" aria-labelledby="dg-agents-t" xmlns="http://www.w3.org/2000/svg"><title id="dg-agents-t">MemoMate multi-agent architecture</title><defs><marker id="arr-agents" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head"/></marker></defs><g class="dg-node dg-node--ink"><rect x="24" y="255" width="160" height="110" rx="18"/><rect class="dg-icbg" x="42" y="288.0" width="44" height="44" rx="13"/><use class="dg-ic" href="#i-user" x="52" y="298.0" width="24" height="24"/><text class="dg-title" x="100" y="307.0">ผู้ใช้</text><text class="dg-sub" x="100" y="330.0">LINE</text></g>
+<g class="dg-node dg-node--pink"><rect x="214" y="255" width="210" height="110" rx="18"/><rect class="dg-icbg" x="232" y="288.0" width="44" height="44" rx="13"/><use class="dg-ic" href="#i-shield-plus" x="242" y="298.0" width="24" height="24"/><text class="dg-title" x="290" y="307.0">Safety check</text><text class="dg-sub" x="290" y="330.0">คัดกรองความเสี่ยง</text></g>
+<g class="dg-node dg-node--soft"><rect x="214" y="455" width="210" height="90" rx="18"/><rect class="dg-icbg" x="232" y="478.0" width="44" height="44" rx="13"/><use class="dg-ic" href="#i-stethoscope" x="242" y="488.0" width="24" height="24"/><text class="dg-title" x="290" y="497.0">แนะนำพบแพทย์</text><text class="dg-sub" x="290" y="520.0">สายด่วน 1669, 1663</text></g>
+<g class="dg-node dg-node--soft"><rect x="456" y="60" width="240" height="100" rx="18"/><rect class="dg-icbg" x="474" y="88.0" width="44" height="44" rx="13"/><use class="dg-ic" href="#i-brain-circuit" x="484" y="98.0" width="24" height="24"/><text class="dg-title" x="532" y="107.0">Memory</text><text class="dg-sub" x="532" y="130.0">สั้น 3 ข้อความ + ระยะยาว</text></g>
+<g class="dg-node dg-node--accent"><rect x="456" y="255" width="240" height="110" rx="18"/><rect class="dg-icbg" x="474" y="288.0" width="44" height="44" rx="13"/><use class="dg-ic" href="#i-bot" x="484" y="298.0" width="24" height="24"/><text class="dg-title" x="532" y="307.0">Retrieval Agent</text><text class="dg-sub" x="532" y="330.0">ตัวกลางส่งต่องาน</text></g>
+<g class="dg-node "><rect x="456" y="455" width="240" height="100" rx="18"/><rect class="dg-icbg" x="474" y="483.0" width="44" height="44" rx="13"/><use class="dg-ic" href="#i-sparkles" x="484" y="493.0" width="24" height="24"/><text class="dg-title" x="532" y="502.0">Qwen3.6-27B</text><text class="dg-sub" x="532" y="525.0">เรียบเรียงคำตอบภาษาไทย</text></g>
+<g class="dg-group"><rect x="724" y="20" width="456" height="560" rx="26"/><text class="dg-glabel" x="746" y="52">Specialist agents</text></g>
+<text class="dg-tag" x="746" y="88">Passive</text><text class="dg-tag" x="746" y="268">Active</text>
+<g class="dg-node "><rect x="744" y="100" width="250" height="100" rx="18"/><rect class="dg-icbg" x="762" y="128.0" width="44" height="44" rx="13"/><use class="dg-ic" href="#i-message-circle-heart" x="772" y="138.0" width="24" height="24"/><text class="dg-title" x="820" y="147.0">Knowledge</text><text class="dg-sub" x="820" y="170.0">Agent: ตอบคำถาม</text></g>
+<g class="dg-node "><rect x="1016" y="100" width="150" height="100" rx="18"/><text class="dg-title" x="1038" y="147.0">Vector DB</text><text class="dg-sub" x="1038" y="170.0">pgvector</text></g>
+<g class="dg-node dg-node--pink"><rect x="744" y="280" width="250" height="100" rx="18"/><rect class="dg-icbg" x="762" y="308.0" width="44" height="44" rx="13"/><use class="dg-ic" href="#i-calendar-heart" x="772" y="318.0" width="24" height="24"/><text class="dg-title" x="820" y="327.0">Menstruation</text><text class="dg-sub" x="820" y="350.0">Agent: บันทึกรอบเดือน</text></g>
+<g class="dg-node "><rect x="1016" y="280" width="150" height="100" rx="18"/><text class="dg-title" x="1038" y="327.0">User data</text><text class="dg-sub" x="1038" y="350.0">Supabase</text></g>
+<g class="dg-node dg-node--pink"><rect x="744" y="440" width="250" height="100" rx="18"/><rect class="dg-icbg" x="762" y="468.0" width="44" height="44" rx="13"/><use class="dg-ic" href="#i-clock-3" x="772" y="478.0" width="24" height="24"/><text class="dg-title" x="820" y="487.0">Pills Reminder</text><text class="dg-sub" x="820" y="510.0">Agent: แจ้งเตือน</text></g>
+<g class="dg-node "><rect x="1016" y="440" width="150" height="100" rx="18"/><text class="dg-title" x="1038" y="487.0">n8n</text><text class="dg-sub" x="1038" y="510.0">Schedule</text></g>
+<path class="dg-arrow " d="M186 310 L 210 310" marker-end="url(#arr-agents)"/>
+<path class="dg-arrow " d="M426 310 L 452 310" marker-end="url(#arr-agents)"/>
+<path class="dg-arrow " d="M319 367 L 319 451" marker-end="url(#arr-agents)"/><text class="dg-alabel" x="330" y="414" text-anchor="start">พบสัญญาณอันตราย</text>
+<path class="dg-arrow dg-arrow--plain" d="M576 162 L 576 251" marker-end="url(#arr-agents)" marker-start="url(#arr-agents)"/>
+<path class="dg-arrow " d="M698 290 C 720 290, 715 150, 740 150" marker-end="url(#arr-agents)"/>
+<path class="dg-arrow " d="M698 310 C 720 310, 715 330, 740 330" marker-end="url(#arr-agents)"/>
+<path class="dg-arrow " d="M698 330 C 720 330, 715 490, 740 490" marker-end="url(#arr-agents)"/>
+<path class="dg-arrow dg-arrow--plain" d="M996 150 L 1012 150" marker-end="url(#arr-agents)" marker-start="url(#arr-agents)"/>
+<path class="dg-arrow dg-arrow--plain" d="M996 330 L 1012 330" marker-end="url(#arr-agents)" marker-start="url(#arr-agents)"/>
+<path class="dg-arrow dg-arrow--plain" d="M996 490 L 1012 490" marker-end="url(#arr-agents)" marker-start="url(#arr-agents)"/>
+<path class="dg-arrow " d="M576 367 L 576 451" marker-end="url(#arr-agents)"/>
+<path class="dg-arrow " d="M576 557 L 576 574 L 92 574 L 92 369" marker-end="url(#arr-agents)"/><text class="dg-alabel" x="330" y="566" text-anchor="middle">คำตอบ + แหล่งอ้างอิง</text>
+<path class="dg-arrow dg-arrow--dash" d="M1091 542 L 1091 604 L 128 604 L 128 369" marker-end="url(#arr-agents)"/><text class="dg-alabel" x="860" y="596" text-anchor="middle">แจ้งเตือนตามเวลา</text></svg></span>
+          <span class="fig__zoom-hint"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-maximize-2"></use></svg> ขยาย</span>
+        </button>
+        <p class="fig__swipe">เลื่อนซ้ายขวาเพื่อดูทั้งภาพ หรือแตะเพื่อขยาย</p>
+        
+        
+      </figure>
+      
+      <figure class="fig" id="fig-rag" role="tabpanel" aria-labelledby="fig-tab-rag" hidden>
+        
+        <button class="fig__zoom" type="button" data-zoom data-zoom-caption="RAG" aria-label="ขยาย RAG">
+          <span class="fig__scroll">
+<svg class="dg" viewBox="0 0 1200 600" role="img" aria-labelledby="dg-rag-t" xmlns="http://www.w3.org/2000/svg"><title id="dg-rag-t">Retrieval-Augmented Generation pipeline</title><defs><marker id="arr-rag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head"/></marker></defs><g class="dg-group"><rect x="20" y="20" width="1160" height="300" rx="26"/><text class="dg-glabel" x="42" y="52">Retrieval</text></g>
+<g class="dg-group"><rect x="20" y="340" width="1160" height="250" rx="26"/><text class="dg-glabel" x="42" y="372">Generation</text></g>
+<g class="dg-node dg-node--ink"><rect x="44" y="80" width="240" height="110" rx="18"/><rect class="dg-icbg" x="62" y="113.0" width="44" height="44" rx="13"/><use class="dg-ic" href="#i-message-square" x="72" y="123.0" width="24" height="24"/><text class="dg-title" x="120" y="132.0">คำถาม</text><text class="dg-sub" x="120" y="155.0">ภาษาไทยจาก LINE</text></g>
+<g class="dg-node "><rect x="330" y="80" width="250" height="110" rx="18"/><rect class="dg-icbg" x="348" y="113.0" width="44" height="44" rx="13"/><use class="dg-ic" href="#i-binary" x="358" y="123.0" width="24" height="24"/><text class="dg-title" x="406" y="132.0">BGE-M3</text><text class="dg-sub" x="406" y="155.0">Query embedding</text></g>
+<g class="dg-node "><rect x="626" y="80" width="250" height="110" rx="18"/><rect class="dg-icbg" x="644" y="113.0" width="44" height="44" rx="13"/><use class="dg-ic" href="#i-scan-search" x="654" y="123.0" width="24" height="24"/><text class="dg-title" x="702" y="132.0">Semantic search</text><text class="dg-sub" x="702" y="155.0">Cosine top-k</text></g>
+<g class="dg-node dg-node--soft"><rect x="922" y="80" width="236" height="110" rx="18"/><rect class="dg-icbg" x="940" y="113.0" width="44" height="44" rx="13"/><use class="dg-ic" href="#i-database" x="950" y="123.0" width="24" height="24"/><text class="dg-title" x="998" y="132.0">Supabase</text><text class="dg-sub" x="998" y="155.0">pgvector, 3 หมวด</text></g>
+<path class="dg-arrow " d="M286 135 L 326 135" marker-end="url(#arr-rag)"/>
+<path class="dg-arrow " d="M582 135 L 622 135" marker-end="url(#arr-rag)"/>
+<path class="dg-arrow dg-arrow--plain" d="M878 135 L 918 135" marker-end="url(#arr-rag)" marker-start="url(#arr-rag)"/>
+<path class="dg-arrow " d="M751 192 L 751 270 L 205 270 C 195 270, 190 280, 190 300 L 190 396" marker-end="url(#arr-rag)"/><text class="dg-alabel" x="470" y="258" text-anchor="middle">เนื้อหา k อันดับแรก</text>
+<path class="dg-arrow dg-arrow--dash" d="M110 192 L 110 396" marker-end="url(#arr-rag)"/><text class="dg-alabel" x="100" y="300" text-anchor="end">คำถาม</text>
+<g class="dg-node "><rect x="44" y="400" width="250" height="120" rx="18"/><rect class="dg-icbg" x="62" y="438.0" width="44" height="44" rx="13"/><use class="dg-ic" href="#i-layers" x="72" y="448.0" width="24" height="24"/><text class="dg-title" x="120" y="457.0">Context</text><text class="dg-sub" x="120" y="480.0">เนื้อหา + ประวัติแชต</text></g>
+<g class="dg-node dg-node--accent"><rect x="340" y="400" width="250" height="120" rx="18"/><rect class="dg-icbg" x="358" y="438.0" width="44" height="44" rx="13"/><use class="dg-ic" href="#i-sparkles" x="368" y="448.0" width="24" height="24"/><text class="dg-title" x="416" y="457.0">Qwen3.6-27B</text><text class="dg-sub" x="416" y="480.0">สร้างคำตอบภาษาไทย</text></g>
+<g class="dg-node "><rect x="636" y="400" width="250" height="120" rx="18"/><rect class="dg-icbg" x="654" y="438.0" width="44" height="44" rx="13"/><use class="dg-ic" href="#i-book-open-text" x="664" y="448.0" width="24" height="24"/><text class="dg-title" x="712" y="457.0">Citations</text><text class="dg-sub" x="712" y="480.0">ชื่อเอกสารอ้างอิง</text></g>
+<g class="dg-node dg-node--ink"><rect x="932" y="400" width="226" height="120" rx="18"/><rect class="dg-icbg" x="950" y="438.0" width="44" height="44" rx="13"/><use class="dg-ic" href="#i-send" x="960" y="448.0" width="24" height="24"/><text class="dg-title" x="1008" y="457.0">LINE reply</text><text class="dg-sub" x="1008" y="480.0">ส่งกลับผู้ใช้</text></g>
+<path class="dg-arrow " d="M296 460 L 336 460" marker-end="url(#arr-rag)"/>
+<path class="dg-arrow " d="M592 460 L 632 460" marker-end="url(#arr-rag)"/>
+<path class="dg-arrow " d="M888 460 L 928 460" marker-end="url(#arr-rag)"/>
+<text class="dg-note" x="600" y="568" text-anchor="middle">หากไม่พบเนื้อหาที่เกี่ยวข้อง ระบบจะไม่สร้างคำตอบเอง แต่แนะนำให้ปรึกษาบุคลากรทางการแพทย์</text></svg></span>
+          <span class="fig__zoom-hint"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-maximize-2"></use></svg> ขยาย</span>
+        </button>
+        <p class="fig__swipe">เลื่อนซ้ายขวาเพื่อดูทั้งภาพ หรือแตะเพื่อขยาย</p>
+        
+        
+      </figure>
+      
+      <figure class="fig" id="fig-kb" role="tabpanel" aria-labelledby="fig-tab-kb" hidden>
+        
+        <button class="fig__zoom" type="button" data-zoom data-zoom-caption="Knowledge Base" aria-label="ขยาย Knowledge Base">
+          <span class="fig__scroll">
+<svg class="dg" viewBox="0 0 1200 600" role="img" aria-labelledby="dg-kb-t" xmlns="http://www.w3.org/2000/svg"><title id="dg-kb-t">Knowledge base construction</title><defs><marker id="arr-kb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head"/></marker></defs><g class="dg-group"><rect x="20" y="20" width="290" height="560" rx="26"/><text class="dg-glabel" x="42" y="52">แหล่งความรู้ 14 รายการ</text></g>
+<g class="dg-src"><rect x="40" y="70" width="250" height="105" rx="16"/><text class="dg-src-org" x="60" y="108">WHO</text><text class="dg-title" x="270" y="108" text-anchor="end">4 รายการ</text><text class="dg-sub" x="60" y="140">PDF 3 + เว็บ 1</text></g>
+<g class="dg-src"><rect x="40" y="195" width="250" height="105" rx="16"/><text class="dg-src-org" x="60" y="233">CDC</text><text class="dg-title" x="270" y="233" text-anchor="end">1 รายการ</text><text class="dg-sub" x="60" y="265">PDF</text></g>
+<g class="dg-src"><rect x="40" y="320" width="250" height="105" rx="16"/><text class="dg-src-org" x="60" y="358">กรมควบคุมโรค</text><text class="dg-title" x="270" y="358" text-anchor="end">1 รายการ</text><text class="dg-sub" x="60" y="390">PDF</text></g>
+<g class="dg-src"><rect x="40" y="445" width="250" height="105" rx="16"/><text class="dg-src-org" x="60" y="483">NHS</text><text class="dg-title" x="270" y="483" text-anchor="end">8 รายการ</text><text class="dg-sub" x="60" y="515">เว็บไซต์</text></g>
+<g class="dg-node "><rect x="360" y="70" width="260" height="110" rx="18"/><rect class="dg-icbg" x="378" y="103.0" width="44" height="44" rx="13"/><use class="dg-ic" href="#i-file-text" x="388" y="113.0" width="24" height="24"/><text class="dg-title" x="436" y="122.0">PDF ข้อความ</text><text class="dg-sub" x="436" y="145.0">pdf2docx + pdfplumber</text></g>
+<g class="dg-node "><rect x="360" y="225" width="260" height="110" rx="18"/><rect class="dg-icbg" x="378" y="258.0" width="44" height="44" rx="13"/><use class="dg-ic" href="#i-scan-text" x="388" y="268.0" width="24" height="24"/><text class="dg-title" x="436" y="277.0">PDF สแกน</text><text class="dg-sub" x="436" y="300.0">Tesseract OCR (ไทย)</text></g>
+<g class="dg-node "><rect x="360" y="380" width="260" height="110" rx="18"/><rect class="dg-icbg" x="378" y="413.0" width="44" height="44" rx="13"/><use class="dg-ic" href="#i-globe" x="388" y="423.0" width="24" height="24"/><text class="dg-title" x="436" y="432.0">หน้าเว็บ</text><text class="dg-sub" x="436" y="455.0">NHS 8 หน้า, WHO 1 หน้า</text></g>
+<path class="dg-arrow dg-arrow--thin" d="M312 125 L 356 125" marker-end="url(#arr-kb)"/>
+<path class="dg-arrow dg-arrow--thin" d="M312 280 L 356 280" marker-end="url(#arr-kb)"/>
+<path class="dg-arrow dg-arrow--thin" d="M312 435 L 356 435" marker-end="url(#arr-kb)"/>
+<g class="dg-node "><rect x="680" y="225" width="220" height="110" rx="18"/><rect class="dg-icbg" x="698" y="258.0" width="44" height="44" rx="13"/><use class="dg-ic" href="#i-scissors" x="708" y="268.0" width="24" height="24"/><text class="dg-title" x="756" y="277.0">Chunking</text><text class="dg-sub" x="756" y="300.0">แบ่งส่วนย่อย</text></g>
+<path class="dg-arrow " d="M622 125 C 650 125, 650 270, 676 270" marker-end="url(#arr-kb)"/>
+<path class="dg-arrow " d="M622 280 L 676 280" marker-end="url(#arr-kb)"/>
+<path class="dg-arrow " d="M622 435 C 650 435, 650 290, 676 290" marker-end="url(#arr-kb)"/>
+<g class="dg-node "><rect x="950" y="225" width="220" height="110" rx="18"/><rect class="dg-icbg" x="968" y="258.0" width="44" height="44" rx="13"/><use class="dg-ic" href="#i-binary" x="978" y="268.0" width="24" height="24"/><text class="dg-title" x="1026" y="277.0">BGE-M3</text><text class="dg-sub" x="1026" y="300.0">1,024 มิติ</text></g>
+<g class="dg-node dg-node--accent"><rect x="950" y="400" width="220" height="110" rx="18"/><rect class="dg-icbg" x="968" y="433.0" width="44" height="44" rx="13"/><use class="dg-ic" href="#i-database" x="978" y="443.0" width="24" height="24"/><text class="dg-title" x="1026" y="452.0">Supabase</text><text class="dg-sub" x="1026" y="475.0">pgvector</text></g>
+<g class="dg-node dg-node--ink"><rect x="668" y="400" width="234" height="110" rx="18"/><rect class="dg-icbg" x="686" y="433.0" width="44" height="44" rx="13"/><use class="dg-ic" href="#i-search" x="696" y="443.0" width="24" height="24"/><text class="dg-title" x="744" y="452.0">Semantic search</text><text class="dg-sub" x="744" y="475.0">พร้อมค้นคืน</text></g>
+<path class="dg-arrow " d="M902 280 L 946 280" marker-end="url(#arr-kb)"/>
+<path class="dg-arrow " d="M1060 337 L 1060 396" marker-end="url(#arr-kb)"/>
+<path class="dg-arrow " d="M948 455 L 904 455" marker-end="url(#arr-kb)"/>
+<text class="dg-note" x="745" y="560" text-anchor="middle">ทุกส่วนย่อยเก็บชื่อเอกสารและหมวดไว้ด้วย เพื่อให้คำตอบระบุแหล่งอ้างอิงได้</text>
+<text class="dg-note" x="1060" y="120" text-anchor="middle">ตรวจสอบโดยแพทย์หรือพยาบาล</text>
+<text class="dg-note" x="1060" y="146" text-anchor="middle">ก่อนนำเข้าสู่ระบบ</text></svg></span>
+          <span class="fig__zoom-hint"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-maximize-2"></use></svg> ขยาย</span>
+        </button>
+        <p class="fig__swipe">เลื่อนซ้ายขวาเพื่อดูทั้งภาพ หรือแตะเพื่อขยาย</p>
+        
+        
+      </figure>
+      
+    </div>
+
+    <div class="kb reveal" id="knowledge">
+      <div class="kb__head">
+        <h3 class="h3">ฐานความรู้ 14 แหล่ง</h3>
+        <p>ผ่านการตรวจสอบโดยแพทย์หรือพยาบาลผู้เชี่ยวชาญก่อนนำเข้าสู่ระบบ</p>
+      </div>
+      
+      <div class="kb__group">
+        <h4>วิธีการคุมกำเนิด</h4>
+        <ul>
+          
+          <li><span class="kb__org">WHO</span><span class="kb__title">Family Planning: A Global Handbook for Providers (2022)</span><span class="kb__fmt">PDF</span></li>
+          
+          <li><span class="kb__org">WHO</span><span class="kb__title">Medical Eligibility Criteria for Contraceptive Use, 6th ed. (2025)</span><span class="kb__fmt">PDF</span></li>
+          
+          <li><span class="kb__org">WHO</span><span class="kb__title">Selected Practice Recommendations for Contraceptive Use, 4th ed. (2025)</span><span class="kb__fmt">PDF</span></li>
+          
+        </ul>
+      </div>
+      
+      <div class="kb__group">
+        <h4>โรคติดต่อทางเพศสัมพันธ์</h4>
+        <ul>
+          
+          <li><span class="kb__org">CDC</span><span class="kb__title">Sexually Transmitted Infections Treatment Guidelines (2021)</span><span class="kb__fmt">PDF</span></li>
+          
+          <li><span class="kb__org">กรมควบคุมโรค</span><span class="kb__title">แนวทางการดูแลรักษาโรคติดต่อทางเพศสัมพันธ์ (2567)</span><span class="kb__fmt">PDF</span></li>
+          
+        </ul>
+      </div>
+      
+      <div class="kb__group">
+        <h4>อนามัยการเจริญพันธุ์และรอบประจำเดือน</h4>
+        <ul>
+          
+          <li><span class="kb__org">WHO</span><span class="kb__title">Polycystic ovary syndrome</span><span class="kb__fmt">เว็บไซต์</span></li>
+          
+          <li><span class="kb__org">NHS</span><span class="kb__title">Period problems</span><span class="kb__fmt">เว็บไซต์</span></li>
+          
+          <li><span class="kb__org">NHS</span><span class="kb__title">Irregular periods</span><span class="kb__fmt">เว็บไซต์</span></li>
+          
+          <li><span class="kb__org">NHS</span><span class="kb__title">Heavy periods</span><span class="kb__fmt">เว็บไซต์</span></li>
+          
+          <li><span class="kb__org">NHS</span><span class="kb__title">Missed or late periods</span><span class="kb__fmt">เว็บไซต์</span></li>
+          
+          <li><span class="kb__org">NHS</span><span class="kb__title">Period pain</span><span class="kb__fmt">เว็บไซต์</span></li>
+          
+          <li><span class="kb__org">NHS</span><span class="kb__title">PMS (premenstrual syndrome)</span><span class="kb__fmt">เว็บไซต์</span></li>
+          
+          <li><span class="kb__org">NHS</span><span class="kb__title">Endometriosis</span><span class="kb__fmt">เว็บไซต์</span></li>
+          
+          <li><span class="kb__org">NHS</span><span class="kb__title">Ovulation pain</span><span class="kb__fmt">เว็บไซต์</span></li>
+          
+        </ul>
+      </div>
+      
+    </div>
+
+    <div class="tech reveal">
+      
+      <div class="tech__group">
+        <h3><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-sparkles"></use></svg> AI models</h3>
+        <ul><li><b>Qwen3.6-27B</b><span>LLM แบบ open-weight ติดตั้งบนเครื่องผ่าน Ollama</span></li><li><b>BGE-M3</b><span>Embedding 1,024 มิติ รองรับ 100+ ภาษา</span></li><li><b>Random Forest</b><span>ทำนายวันเริ่มต้นรอบประจำเดือนถัดไป</span></li></ul>
+      </div>
+      
+      <div class="tech__group">
+        <h3><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-database"></use></svg> Data &amp; workflow</h3>
+        <ul><li><b>Supabase + pgvector</b><span>ฐานข้อมูลเวกเตอร์และข้อมูลผู้ใช้</span></li><li><b>n8n</b><span>จัดการลำดับงานและแจ้งเตือนอัตโนมัติ</span></li></ul>
+      </div>
+      
+      <div class="tech__group">
+        <h3><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-plug-zap"></use></svg> Integration</h3>
+        <ul><li><b>LINE Messaging API</b><span>รับส่งข้อความผ่าน Webhook</span></li><li><b>LINE Developers</b><span>บัญชีทางการและ Chat Interface</span></li></ul>
+      </div>
+      
+      <div class="tech__group">
+        <h3><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-code-xml"></use></svg> Development</h3>
+        <ul><li><b>Python</b><span>พัฒนา RAG, Agent และโมเดล</span></li><li><b>Google Colab</b><span>ถอดความเอกสารและฝึกโมเดล</span></li><li><b>VS Code, Figma</b><span>เขียนโค้ดและออกแบบ UI</span></li></ul>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+
+
+<section class="section section--tint resources-section" id="resources" aria-labelledby="resources-title">
+  <div class="container">
+    <header class="section-head section-head--center reveal">
+      <h2 class="h2" id="resources-title" lang="en">Main Content</h2>
+    </header>
+    <ul class="resources">
+      
+      
+      <li class="reveal">
+        
+        <a class="resource" href="https://drive.google.com/file/d/1C3Ut7qs8phb5tJqAWZx1oV3QN35_eGN3/view?usp=sharing" target="_blank" rel="noopener" aria-label="Report: เปิดเอกสาร (เปิดในแท็บใหม่)">
+        
+          <span class="resource__icon"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-file-text"></use></svg></span>
+          <span class="resource__title">Report</span>
+          <span class="resource__text">เอกสารเค้าโครงโครงงาน</span>
+          <span class="resource__action">เปิดเอกสาร <svg class="ic " aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"></use></svg></span>
+        </a>
+      </li>
+      
+      <li class="reveal">
+        
+        <a class="resource" href="https://drive.google.com/file/d/13PYVqCTiBaV3WvElgAvmZd_Id7JfoFOx/view?usp=sharing" target="_blank" rel="noopener" aria-label="MemoMate บน LINE: เพิ่มเพื่อนใน LINE (เปิดในแท็บใหม่)">
+        
+          <span class="resource__icon"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-message-square"></use></svg></span>
+          <span class="resource__title">MemoMate บน LINE</span>
+          <span class="resource__text">เพิ่มเพื่อนและทดลองถามคำถาม</span>
+          <span class="resource__action">เพิ่มเพื่อนใน LINE <svg class="ic " aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"></use></svg></span>
+        </a>
+      </li>
+      
+      <li class="reveal">
+        
+        <a class="resource" href="https://github.com/BabimBeam/Chatbot_Contraception" target="_blank" rel="noopener" aria-label="Source code: ดูบน GitHub (เปิดในแท็บใหม่)">
+        
+          <span class="resource__icon"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-code-xml"></use></svg></span>
+          <span class="resource__title">Source code</span>
+          <span class="resource__text">MemoMate บน GitHub</span>
+          <span class="resource__action">ดูบน GitHub <svg class="ic " aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"></use></svg></span>
+        </a>
+      </li>
+      
+    </ul>
+  </div>
+</section>
+
+
+
+<section class="section" id="poster" aria-labelledby="poster-title">
+  <div class="container split split--media">
+    <div class="reveal">
+      
+      <a class="poster" href="https://drive.google.com/file/d/1th-I2wpULox8nv1w0AjlFavDrtcPX2hL/view?usp=sharing" target="_blank" rel="noopener" aria-label="เปิดโปสเตอร์โครงงานฉบับเต็ม (แท็บใหม่)">
+        <img src="images/memomate/poster.jpg" alt="โปสเตอร์โครงงาน MemoMate" width="1600" height="2263" loading="lazy">
+      </a>
+      
+    </div>
+    <div class="reveal">
+      <h2 class="h2" id="poster-title">Poster</h2>
+      
+      <p class="muted">สรุปปัญหา การออกแบบระบบ</p>
+      <a class="btn btn--primary" href="https://drive.google.com/file/d/1th-I2wpULox8nv1w0AjlFavDrtcPX2hL/view?usp=sharing" target="_blank" rel="noopener"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-download"></use></svg> เปิดโปสเตอร์ฉบับเต็ม</a>
+      
+    </div>
+  </div>
+</section>
+
+
+
+<section class="section section--tint team-section" id="team" aria-labelledby="team-title">
+  <div class="container">
+    <header class="section-head section-head--center reveal">
+      <h2 class="h2" id="team-title">Members</h2>
+    </header>
+    <ul class="team">
+      
+      <li class="member reveal">
+        
+        
+        
+        <a class="member__cv" href="https://github.com/woraphonp-038-5" target="_blank" rel="noopener" aria-label="เปิด CV ของ วรพล พลตรี (แท็บใหม่)">
+        <img class="member__photo" src="images/memomate/team/woraphon.jpg"
+             alt="" width="120" height="120" loading="lazy"
+             onerror="this.onerror=null;this.src='images/memomate/team/placeholder.svg';this.classList.add('is-placeholder')">
+        </a>
+        <h3>วรพล พลตรี</h3>
+        <p class="member__en" lang="en">Woraphon Pontri</p>
+        <span class="member__role">ผู้วิจัย</span>
+      </li>
+      
+      <li class="member reveal">
+        
+        
+        
+        <a class="member__cv" href="https://github.com/BabimBeam" target="_blank" rel="noopener" aria-label="เปิด CV ของ ชญาดา ภาษาเวทย์ (แท็บใหม่)">
+        <img class="member__photo" src="images/memomate/team/chayda.jpg"
+             alt="" width="120" height="120" loading="lazy"
+             onerror="this.onerror=null;this.src='images/memomate/team/placeholder.svg';this.classList.add('is-placeholder')">
+        </a>
+        <h3>ชญาดา ภาษาเวทย์</h3>
+        <p class="member__en" lang="en">Chayda Pasawet</p>
+        <span class="member__role">ผู้วิจัย</span>
+      </li>
+      
+      <li class="member reveal member--advisor">
+        
+        
+        
+        <a class="member__cv" href="https://vi-lab-th.github.io/" target="_blank" rel="noopener" aria-label="เปิด CV ของ รศ.ดร.ธนพงศ์ อินทระ (แท็บใหม่)">
+        <img class="member__photo" src="images/memomate/team/thanapong.jpg"
+             alt="" width="120" height="120" loading="lazy"
+             onerror="this.onerror=null;this.src='images/memomate/team/placeholder.svg';this.classList.add('is-placeholder')">
+        </a>
+        <h3>รศ.ดร.ธนพงศ์ อินทระ</h3>
+        <p class="member__en" lang="en">Assoc. Prof. Dr. Thanapong Intharah</p>
+        <span class="member__role">อาจารย์ที่ปรึกษาหลัก</span>
+      </li>
+      
+    </ul>
+  </div>
+</section>
+
+
+
+<div class="lightbox" data-lightbox hidden role="dialog" aria-modal="true" aria-label="ภาพขยาย">
+  <div class="lightbox__backdrop" data-lightbox-close></div>
+  <div class="lightbox__dialog">
+    <button class="lightbox__close" type="button" data-lightbox-close aria-label="ปิด"><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-x"></use></svg></button>
+    <div class="lightbox__body" data-lightbox-body></div>
+    <p class="lightbox__cap" data-lightbox-cap></p>
+  </div>
+</div>
+
+
+  </main>
+
+  
+<button class="to-top" type="button" data-to-top aria-label="กลับขึ้นด้านบน" hidden><svg class="ic " aria-hidden="true" focusable="false"><use href="#i-arrow-up"></use></svg></button>
+
+
+  
+<script src="js/memomate.js" defer></script>
+
+</body>
+</html>
