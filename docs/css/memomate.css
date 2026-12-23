@@ -451,6 +451,12 @@ body.is-locked { overflow: hidden; }
 .gantt-section { background: #f7f5fb; }
 .gantt-container { max-width: 1320px; }
 .gantt-kicker { margin-bottom: .35rem; color: var(--primary-700); font-size: .82rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.gantt-status { display:flex; flex-wrap:wrap; justify-content:center; gap:8px 18px; margin-top:18px; color:var(--muted-strong); font-size:.82rem; }
+.gantt-status span { display:inline-flex; align-items:center; gap:7px; }
+.gantt-status__dot { display:inline-block; width:12px; height:12px; border-radius:4px; }
+.gantt-status__dot--done { background:#8064b8; }
+.gantt-status__dot--current { background:#8064b8; box-shadow:0 0 0 3px #dfd4f1; }
+.gantt-status__dot--planned { border:1.5px dashed #9b93a8; background:#fff; }
 .gantt-scroll { width: 100%; overflow-x: auto; border: 1px solid #a9a1b8; border-radius: 14px; background: #fff; box-shadow: 0 18px 45px -28px rgba(63,48,92,.55); }
 .gantt-table {
   --activity-width: 380px;
@@ -487,6 +493,13 @@ body.is-locked { overflow: hidden; }
 .gantt-timeline { position:relative; min-width:0; height:100%; background:#fff; }
 .gantt-row--main .gantt-timeline { background:#f9f7fc; }
 .gantt-bar { position:absolute; z-index:3; left:calc(var(--start) * var(--month-width) + 5px); width:calc(var(--span) * var(--month-width) - 10px); top:50%; height:20px; transform:translateY(-50%); border-radius:5px; background:linear-gradient(135deg,#8064b8 0%,#a98bd2 100%); box-shadow:0 5px 12px -7px rgba(94,67,145,.8); }
+.gantt-group--current .gantt-row--main { background:#eee8f7; }
+.gantt-group--current .gantt-row--main .gantt-details { border-left:4px solid #8064b8; background:#eee8f7; }
+.gantt-group--current .gantt-bar { height:22px; box-shadow:0 0 0 3px #ded3f0,0 6px 14px -7px rgba(94,67,145,.9); }
+.gantt-current-badge { margin-left:auto; flex:none; padding:.15rem .55rem; border-radius:999px; color:#fff; background:#8064b8; font-size:.68rem; font-weight:600; }
+.gantt-group--planned .gantt-row--main { background:#fafafd; }
+.gantt-group--planned .gantt-number { background:#aaa2b7; box-shadow:none; }
+.gantt-group--planned .gantt-bar { background:repeating-linear-gradient(135deg,#d8d3e0 0,#d8d3e0 7px,#c9c3d2 7px,#c9c3d2 10px); box-shadow:none; border:1px dashed #aaa2b7; }
 
 @media (max-width:680px) {
   .gantt-section { padding-inline:0; }
