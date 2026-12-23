@@ -111,7 +111,7 @@
     </a>
     <nav class="nav__menu" id="nav-menu" aria-label="หัวข้อในหน้า">
       <ul>
-        <li><a href="#abstract" data-nav-link>About</a></li><li><a href="#features" data-nav-link>Features</a></li><li><a href="#workflow" data-nav-link>Workflow</a></li><li><a href="#resources" data-nav-link>Content</a></li><li><a href="#poster" data-nav-link>Poster</a></li><li><a href="#team" data-nav-link>Members</a></li>
+        <li><a href="#abstract" data-nav-link>About</a></li><li><a href="#features" data-nav-link>Features</a></li><li><a href="#workflow" data-nav-link>Workflow</a></li><li><a href="#resources" data-nav-link>Content</a></li><li><a href="#gantt" data-nav-link>Timeline</a></li><li><a href="#poster" data-nav-link>Poster</a></li><li><a href="#team" data-nav-link>Members</a></li>
       </ul>
     </nav>
     <button class="nav__toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle>
@@ -611,6 +611,109 @@
 </section>
 
 
+
+<section class="section gantt-section" id="gantt" aria-labelledby="gantt-title">
+  <div class="container gantt-container">
+    <header class="section-head section-head--center reveal">
+      <p class="gantt-kicker">Research Project Schedule</p>
+      <h2 class="h2" id="gantt-title">ตารางการดำเนินโครงงาน</h2>
+    </header>
+
+    <div class="gantt-scroll" role="region" aria-label="ตารางการดำเนินโครงงาน พฤศจิกายน 2568 ถึง มีนาคม 2570" tabindex="0">
+      <div class="gantt-table">
+        <div class="gantt-head">
+          <div class="gantt-head__activity">
+            <span>ลำดับ</span>
+            <span>กิจกรรม</span>
+          </div>
+          <div class="gantt-head__timeline">
+            <div class="gantt-month">พ.ย. 2568</div>
+            <div class="gantt-month">ธ.ค. 2568</div>
+            <div class="gantt-month">ม.ค. 2569</div>
+            <div class="gantt-month">ก.พ. 2569</div>
+            <div class="gantt-month">มี.ค. 2569</div>
+            <div class="gantt-month">เม.ย. 2569</div>
+            <div class="gantt-month">พ.ค. 2569</div>
+            <div class="gantt-month">มิ.ย. 2569</div>
+            <div class="gantt-month">ก.ค. 2569</div>
+            <div class="gantt-month">ส.ค. 2569</div>
+            <div class="gantt-month">ก.ย. 2569</div>
+            <div class="gantt-month">ต.ค. 2569</div>
+            <div class="gantt-month">พ.ย. 2569</div>
+            <div class="gantt-month">ธ.ค. 2569</div>
+            <div class="gantt-month">ม.ค. 2570</div>
+            <div class="gantt-month">ก.พ. 2570</div>
+            <div class="gantt-month">มี.ค. 2570</div>
+          </div>
+        </div>
+
+        <div class="gantt-body" aria-label="กิจกรรมโครงงาน">
+          <section class="gantt-group"><div class="gantt-row gantt-row--main"><div class="gantt-details"><span class="gantt-number">1</span><strong>กำหนดปัญหาการวิจัย</strong></div><div class="gantt-timeline"></div></div>
+            <div class="gantt-row"><div class="gantt-details gantt-details--sub">กำหนดปัญหาการวิจัย</div><div class="gantt-timeline"><span class="gantt-bar" style="--start:0;--span:1"></span></div></div>
+            <div class="gantt-row"><div class="gantt-details gantt-details--sub">ศึกษาเอกสารและงานวิจัยที่เกี่ยวข้อง</div><div class="gantt-timeline"><span class="gantt-bar" style="--start:0;--span:1"></span></div></div>
+            <div class="gantt-row"><div class="gantt-details gantt-details--sub">ปรึกษาอาจารย์ที่ปรึกษาร่วมเพื่อกำหนดขอบเขตข้อมูลทางการแพทย์</div><div class="gantt-timeline"><span class="gantt-bar" style="--start:0;--span:1"></span></div></div>
+          </section>
+
+          <section class="gantt-group"><div class="gantt-row gantt-row--main"><div class="gantt-details"><span class="gantt-number">2</span><strong>ออกแบบแนวทางและโครงสร้างระบบ</strong></div><div class="gantt-timeline"></div></div>
+            <div class="gantt-row"><div class="gantt-details gantt-details--sub">ออกแบบแนวทางการพัฒนา Conversational AI Agent</div><div class="gantt-timeline"><span class="gantt-bar" style="--start:1;--span:1"></span></div></div>
+            <div class="gantt-row"><div class="gantt-details gantt-details--sub">กำหนดโครงสร้างฐานข้อมูล</div><div class="gantt-timeline"><span class="gantt-bar" style="--start:1;--span:1"></span></div></div>
+            <div class="gantt-row"><div class="gantt-details gantt-details--sub">กำหนดประเภทข้อมูลที่ต้องใช้ เช่น ข้อมูลทางการแพทย์</div><div class="gantt-timeline"><span class="gantt-bar" style="--start:1;--span:1"></span></div></div>
+            <div class="gantt-row"><div class="gantt-details gantt-details--sub">ออกแบบการทำงานของ RAG และฐานข้อมูล</div><div class="gantt-timeline"><span class="gantt-bar" style="--start:1;--span:1"></span></div></div>
+          </section>
+
+          <section class="gantt-group"><div class="gantt-row gantt-row--main"><div class="gantt-details"><span class="gantt-number">3</span><strong>จัดทำฐานข้อมูลและพัฒนาโมเดล RAG</strong></div><div class="gantt-timeline"></div></div>
+            <div class="gantt-row"><div class="gantt-details gantt-details--sub">จัดทำฐานข้อมูล (RAG &amp; Retrieval Database)</div><div class="gantt-timeline"><span class="gantt-bar" style="--start:2;--span:1"></span></div></div>
+            <div class="gantt-row"><div class="gantt-details gantt-details--sub">รวบรวมข้อมูลจากแหล่งข้อมูลทางวิชาการ</div><div class="gantt-timeline"><span class="gantt-bar" style="--start:2;--span:2"></span></div></div>
+            <div class="gantt-row"><div class="gantt-details gantt-details--sub">ถอดความจากเอกสารข้อมูลทางการแพทย์</div><div class="gantt-timeline"><span class="gantt-bar" style="--start:3;--span:2"></span></div></div>
+            <div class="gantt-row"><div class="gantt-details gantt-details--sub">แปลงข้อมูลเป็นเวกเตอร์และสร้างฐานข้อมูลการเรียกคืน</div><div class="gantt-timeline"><span class="gantt-bar" style="--start:5;--span:1"></span></div></div>
+            <div class="gantt-row"><div class="gantt-details gantt-details--sub">ฝึกสอนโมเดลภาษาด้วย RAG</div><div class="gantt-timeline"><span class="gantt-bar" style="--start:5;--span:1"></span></div></div>
+            <div class="gantt-row"><div class="gantt-details gantt-details--sub">ทดสอบการเรียกคืนข้อมูลและปรับปรุงความแม่นยำของ AI</div><div class="gantt-timeline"><span class="gantt-bar" style="--start:6;--span:1"></span></div></div>
+          </section>
+
+          <section class="gantt-group"><div class="gantt-row gantt-row--main"><div class="gantt-details"><span class="gantt-number">4</span><strong>พัฒนาอินเทอร์เฟซและระบบสนทนา (Conversational AI Agent)</strong></div><div class="gantt-timeline"></div></div>
+            <div class="gantt-row"><div class="gantt-details gantt-details--sub">พัฒนาอินเทอร์เฟซและระบบสนทนา (Conversational AI Agent)</div><div class="gantt-timeline"><span class="gantt-bar" style="--start:6;--span:2"></span></div></div>
+            <div class="gantt-row"><div class="gantt-details gantt-details--sub">ออกแบบส่วนติดต่อผู้ใช้ (UI/UX)</div><div class="gantt-timeline"><span class="gantt-bar" style="--start:6;--span:2"></span></div></div>
+            <div class="gantt-row"><div class="gantt-details gantt-details--sub">พัฒนาแชตบอตให้สามารถโต้ตอบกับผู้ใช้งาน</div><div class="gantt-timeline"><span class="gantt-bar" style="--start:7;--span:2"></span></div></div>
+            <div class="gantt-row"><div class="gantt-details gantt-details--sub">เชื่อมต่อโมเดล RAG กับอินเทอร์เฟซ</div><div class="gantt-timeline"><span class="gantt-bar" style="--start:8;--span:2"></span></div></div>
+            <div class="gantt-row"><div class="gantt-details gantt-details--sub">ทดสอบฟังก์ชันการสนทนา</div><div class="gantt-timeline"><span class="gantt-bar" style="--start:9;--span:1"></span></div></div>
+            <div class="gantt-row"><div class="gantt-details gantt-details--sub">พัฒนาโมเดลทำนายรอบประจำเดือน</div><div class="gantt-timeline"><span class="gantt-bar" style="--start:9;--span:1"></span></div></div>
+          </section>
+
+          <section class="gantt-group"><div class="gantt-row gantt-row--main"><div class="gantt-details"><span class="gantt-number">5</span><strong>ทดสอบและปรับปรุงระบบภายใน</strong></div><div class="gantt-timeline"></div></div>
+            <div class="gantt-row"><div class="gantt-details gantt-details--sub">ทดสอบการใช้งานเบื้องต้นภายในคณะผู้วิจัย (Internal Technical Testing) โดยไม่มีผู้เข้าร่วมวิจัยภายนอก</div><div class="gantt-timeline"><span class="gantt-bar" style="--start:9;--span:1"></span></div></div>
+            <div class="gantt-row"><div class="gantt-details gantt-details--sub">ทดสอบการทำงานของแชตบอตในกลุ่มนักวิจัย</div><div class="gantt-timeline"><span class="gantt-bar" style="--start:9;--span:1"></span></div></div>
+            <div class="gantt-row"><div class="gantt-details gantt-details--sub">ปรับปรุงการทำงานตามผลการทดสอบภายใน</div><div class="gantt-timeline"><span class="gantt-bar" style="--start:9;--span:2"></span></div></div>
+            <div class="gantt-row"><div class="gantt-details gantt-details--sub">ตรวจสอบความถูกต้องของข้อมูลที่แชตบอตให้กับผู้ใช้งาน</div><div class="gantt-timeline"><span class="gantt-bar" style="--start:9;--span:2"></span></div></div>
+          </section>
+
+          <section class="gantt-group"><div class="gantt-row gantt-row--main"><div class="gantt-details"><span class="gantt-number">6</span><strong>พัฒนาเครื่องมือประเมินผล</strong></div><div class="gantt-timeline"></div></div>
+            <div class="gantt-row"><div class="gantt-details gantt-details--sub">ออกแบบและพัฒนาเครื่องมือประเมินผล ตรวจสอบความตรงเชิงเนื้อหาของเครื่องมือโดยคณะผู้วิจัยและอาจารย์ที่ปรึกษา</div><div class="gantt-timeline"><span class="gantt-bar" style="--start:9;--span:2"></span></div></div>
+            <div class="gantt-row"><div class="gantt-details gantt-details--sub">พัฒนาเครื่องมือประเมินความถูกต้อง คุณภาพของเนื้อหา และความสามารถในการใช้งานระบบ (SUS)</div><div class="gantt-timeline"><span class="gantt-bar" style="--start:10;--span:1"></span></div></div>
+            <div class="gantt-row"><div class="gantt-details gantt-details--sub">ทบทวนและทดสอบความน่าเชื่อถือของแบบสอบถาม</div><div class="gantt-timeline"><span class="gantt-bar" style="--start:10;--span:1"></span></div></div>
+          </section>
+
+          <section class="gantt-group"><div class="gantt-row gantt-row--main"><div class="gantt-details"><span class="gantt-number">7</span><strong>ขออนุมัติจริยธรรมการวิจัยในมนุษย์</strong></div><div class="gantt-timeline"></div></div>
+            <div class="gantt-row"><div class="gantt-details gantt-details--sub">ขออนุมัติจริยธรรมการวิจัยในมนุษย์</div><div class="gantt-timeline"><span class="gantt-bar" style="--start:11;--span:3"></span></div></div>
+          </section>
+
+          <section class="gantt-group"><div class="gantt-row gantt-row--main"><div class="gantt-details"><span class="gantt-number">8</span><strong>ประเมินผลระบบ</strong></div><div class="gantt-timeline"></div></div>
+            <div class="gantt-row"><div class="gantt-details gantt-details--sub">ประเมินผลเบื้องต้น (เริ่มหลังได้รับการรับรองจริยธรรมการวิจัยในมนุษย์เท่านั้น)</div><div class="gantt-timeline"><span class="gantt-bar" style="--start:13;--span:2"></span></div></div>
+            <div class="gantt-row"><div class="gantt-details gantt-details--sub">ประเมินความถูกต้องของ Conversational AI Agent โดยบุคลากรทางการแพทย์</div><div class="gantt-timeline"><span class="gantt-bar" style="--start:14;--span:1"></span></div></div>
+            <div class="gantt-row"><div class="gantt-details gantt-details--sub">ประเมินความสามารถในการใช้งานระบบ (SUS) จากผู้ใช้งานทั่วไปที่ได้ใช้งานระบบ เก็บข้อมูลรอบประจำเดือนจากผู้ใช้งานจริง และกิจกรรมติดตามผลทางโทรศัพท์</div><div class="gantt-timeline"><span class="gantt-bar" style="--start:14;--span:1"></span></div></div>
+          </section>
+
+          <section class="gantt-group"><div class="gantt-row gantt-row--main"><div class="gantt-details"><span class="gantt-number">9</span><strong>วิเคราะห์ข้อมูลและประเมินผล</strong></div><div class="gantt-timeline"></div></div>
+            <div class="gantt-row"><div class="gantt-details gantt-details--sub">วิเคราะห์ข้อมูลและประเมินผล</div><div class="gantt-timeline"><span class="gantt-bar" style="--start:14;--span:2"></span></div></div>
+          </section>
+
+          <section class="gantt-group"><div class="gantt-row gantt-row--main"><div class="gantt-details"><span class="gantt-number">10</span><strong>จัดทำรายงานผลการวิจัยและบทความวิชาการ</strong></div><div class="gantt-timeline"></div></div>
+            <div class="gantt-row"><div class="gantt-details gantt-details--sub">จัดทำรายงานผลการวิจัยและบทความวิชาการ</div><div class="gantt-timeline"><span class="gantt-bar" style="--start:15;--span:2"></span></div></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="section" id="poster" aria-labelledby="poster-title">
   <div class="container split split--media">

@@ -447,6 +447,53 @@ body.is-locked { overflow: hidden; }
 .to-top:hover { background: var(--primary-700); transform: translateY(-3px); }
 .to-top .ic { width: 22px; height: 22px; }
 
+/* ---------- Gantt Chart ---------- */
+.gantt-section { background: #f7f5fb; }
+.gantt-container { max-width: 1320px; }
+.gantt-kicker { margin-bottom: .35rem; color: var(--primary-700); font-size: .82rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.gantt-scroll { width: 100%; overflow-x: auto; border: 1px solid #a9a1b8; border-radius: 14px; background: #fff; box-shadow: 0 18px 45px -28px rgba(63,48,92,.55); }
+.gantt-table {
+  --activity-width: 380px;
+  --month-width: 48px;
+  --month-count: 17;
+  --timeline-width: calc(var(--month-width) * var(--month-count));
+  width: calc(var(--activity-width) + var(--timeline-width));
+  min-width: calc(var(--activity-width) + var(--timeline-width));
+  background: #fff;
+  border-right: 1px solid #a9a1b8;
+}
+.gantt-head { display: grid; grid-template-columns: var(--activity-width) var(--timeline-width); height: 58px; border-bottom: 1.5px solid #8d849e; }
+.gantt-head__activity { display: grid; grid-template-columns: 58px minmax(0,1fr); align-items: center; background: #eee8f7; border-right: 1.5px solid #8d849e; color:#3e3651; font-weight:600; text-align:center; }
+.gantt-head__activity span:first-child { border-right:1px solid #aaa2b7; align-self:stretch; display:grid; place-items:center; }
+.gantt-head__activity span:last-child { font-size:1rem; }
+.gantt-head__timeline { display:grid; grid-template-columns: repeat(17,var(--month-width)); background:#eee8f7; }
+.gantt-month { min-width:0; display:grid; place-items:center; padding:4px 2px; border-right:1px solid #aaa2b7; color:#4a415c; font-size:.68rem; font-weight:600; line-height:1.25; text-align:center; overflow-wrap:anywhere; }
+.gantt-month:last-child { border-right:0; }
+.gantt-body { position:relative; }
+.gantt-body::after {
+  content:""; position:absolute; z-index:5; left:var(--activity-width); top:0; bottom:0; width:var(--timeline-width); pointer-events:none;
+  background-image:linear-gradient(to right, transparent 47px, #a9a1b8 47px, #a9a1b8 48px);
+  background-size:var(--month-width) 100%;
+}
+.gantt-group { display:block; }
+.gantt-row { display:grid; grid-template-columns:var(--activity-width) var(--timeline-width); min-height:46px; border-bottom:1px solid #aaa2b7; }
+.gantt-group:last-child .gantt-row:last-child { border-bottom:0; }
+.gantt-row--main { min-height:44px; background:#fbfafd; }
+.gantt-details { position:relative; z-index:6; display:flex; align-items:center; gap:10px; min-width:0; padding:8px 12px; border-right:1.5px solid #8d849e; background:#fff; color:#352f43; font-size:.78rem; line-height:1.45; overflow-wrap:anywhere; }
+.gantt-row--main .gantt-details { background:#f5f1fb; }
+.gantt-details strong { font-weight:600; }
+.gantt-details--sub { padding-left:30px; }
+.gantt-number { flex:none; display:grid; place-items:center; width:28px; height:28px; border-radius:50%; color:#fff; background:linear-gradient(135deg,#8064b8,#b493d7); font-size:.82rem; font-weight:700; box-shadow:0 4px 10px -6px rgba(128,100,184,.9); }
+.gantt-timeline { position:relative; min-width:0; height:100%; background:#fff; }
+.gantt-row--main .gantt-timeline { background:#f9f7fc; }
+.gantt-bar { position:absolute; z-index:3; left:calc(var(--start) * var(--month-width) + 5px); width:calc(var(--span) * var(--month-width) - 10px); top:50%; height:20px; transform:translateY(-50%); border-radius:5px; background:linear-gradient(135deg,#8064b8 0%,#a98bd2 100%); box-shadow:0 5px 12px -7px rgba(94,67,145,.8); }
+
+@media (max-width:680px) {
+  .gantt-section { padding-inline:0; }
+  .gantt-container { max-width:none; padding-inline:12px; }
+  .gantt-scroll { border-radius:10px; }
+}
+
 /* ---------- 12. Reveal ---------- */
 .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: var(--d, 0s); }
 .js .reveal.is-in { opacity: 1; transform: none; }
